@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>İTÜ Wrapped 2026 — Kampüs Yıl Özeti Prototipi</title>
+  <meta name="description" content="İTÜ Wrapped 2026: Kampüs turnikeleri, Mustafa İnan Kütüphanesi, yemekhane, Ninova ödev saatleri ve akademik özetin." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2329c79f' stroke-width='2.2'%3E%3Cpath d='M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z'/%3E%3Cpath d='M8.5 10.5H15.5M8.5 14H15.5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Desktop ambient wrapper + minimal demo controls -->
+  <div class="page-shell">
+    <header class="demo-toolbar" aria-label="Prototip Kontrolleri">
+      <div class="demo-brand">
+        <span class="bee-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z"/>
+            <path d="M8.5 10.5H15.5M8.5 14H15.5"/>
+          </svg>
+        </span>
+        <span class="demo-brand-title">İTÜ WRAPPED <span class="demo-year">'26</span></span>
+        <span class="demo-badge">PROTOTİP</span>
+      </div>
+
+      <div class="demo-controls">
+        <label class="sr-only" for="profileSelect">Demo Profil Seç</label>
+        <select id="profileSelect" class="control-select" aria-label="Demo öğrenci profili seç"></select>
+        <button id="toggleAutoplayBtn" class="control-btn" type="button" title="Otomatik geçişi aç/kapat">
+          <span id="autoplayIcon">⏸</span>
+          <span class="control-btn-text" id="autoplayLabel">Oto Geçiş</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 9:16 Vertical Instagram Story Stage -->
+    <main class="stage-container">
+      <div class="story-frame" id="storyFrame" role="region" aria-label="İTÜ Wrapped Hikayesi">
+        <!-- Film grain texture overlay -->
+        <div class="grain-overlay" aria-hidden="true"></div>
+
+        <!-- Top Story Progress Bars -->
+        <div class="story-progress-bar" id="progressBar" aria-hidden="true"></div>
+
+        <!-- Story Top Meta Bar (like Instagram Story header) -->
+        <div class="story-header">
+          <div class="story-author">
+            <div class="story-avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z"/>
+                <path d="M8.5 10.5H15.5M8.5 14H15.5"/>
+              </svg>
+            </div>
+            <div class="story-author-text">
+              <span class="story-username" id="storyUsername">ituwrapped</span>
+              <span class="story-submeta" id="storySubmeta">2026 Özeti</span>
+            </div>
+          </div>
+          <div class="story-header-actions">
+            <button class="icon-btn" id="pauseBtn" type="button" aria-label="Duraklat veya Devam Et" title="Duraklat / Devam (Boşluk)">
+              <span id="pauseIcon">❚❚</span>
+            </button>
+            <button class="icon-btn" id="restartBtn" type="button" aria-label="Baştan Başlat" title="Baştan Başlat">
+              ↺
+            </button>
+          </div>
+        </div>
+
+        <!-- Slides Container -->
+        <div class="slides-viewport" id="slidesViewport">
+
+          <!-- SLIDE 0: INTRO (Concentric Ripples — Reel Scene 1) -->
+          <section class="slide scene-intro" data-slide="0" aria-label="Giriş">
+            <div class="ripple-arc ripple-top" aria-hidden="true"></div>
+            <div class="ripple-arc ripple-bottom" aria-hidden="true"></div>
+
+            <div class="slide-inner center-layout">
+              <div class="eyebrow-tag reveal" style="--d:0.05s">İSTANBUL TEKNİK ÜNİVERSİTESİ • 1773</div>
+              <h1 class="display-title reveal" style="--d:0.18s">
+                <span id="introName">Emre K.</span>,<br />hazır mısın?
+              </h1>
+              <p class="lead-copy reveal" style="--d:0.32s">
+                2026 yıllık kampüs özetin hazır.<br />
+                Turnikeler, kütüphane molaları ve 23:58 kurtarışları burada.
+              </p>
+              <div class="dept-chip reveal" style="--d:0.46s" id="introDept">Bilgisayar Mühendisliği</div>
+              <div class="tap-hint reveal" style="--d:0.65s">İlerlemek için dokun →</div>
+            </div>
+          </section>
+
+          <!-- SLIDE 1: CAMPUS SWIPES (Holographic Foil Card — Reel Scene 2) -->
+          <section class="slide scene-campus" data-slide="1" aria-label="Kampüs Giriş Çıkış">
+            <div class="slide-inner campus-layout">
+              <div class="section-eyebrow reveal" style="--d:0.06s">KAMPÜS TURNİKELERİ</div>
+
+              <!-- Holographic Foil Packet Card -->
+              <div class="foil-card reveal" style="--d:0.14s">
+                <div class="foil-shimmer" aria-hidden="true"></div>
+                <div class="foil-main">
+                  <div class="foil-kicker">TOPLAM KART OKUTMA</div>
+                  <div class="foil-big-number" id="campusSwipes">418</div>
+                  <div class="foil-unit">KEZ TURNİKE GEÇİŞİ</div>
+                  <div class="foil-gate" id="campusGate">İTÜ-Ayazağa Metro Kapısı</div>
+                </div>
+                <div class="foil-spine" aria-hidden="true">
+                  <span class="foil-spine-year">2026</span>
+                  <span class="foil-spine-word">WRAPPED</span>
+                </div>
+                <div class="foil-bottom-row">
+                  <span>İTÜ KAMPÜS</span>
+                  <span id="campusDays">146 GÜN</span>
+                </div>
+              </div>
+
+              <!-- Earliest / Latest Row -->
+              <div class="time-duo reveal" style="--d:0.32s">
+                <div class="time-box">
+                  <span class="time-label">EN ERKEN GİRİŞ</span>
+                  <span class="time-value mono" id="campusEarliest">07:41</span>
+                  <span class="time-note" id="campusEarliestNote">08:30 dersi için koşarken</span>
+                </div>
+                <div class="time-box">
+                  <span class="time-label">EN GEÇ ÇIKIŞ</span>
+                  <span class="time-value mono" id="campusLatest">02:14</span>
+                  <span class="time-note" id="campusLatestNote">Sabahçı tayfayla çıkış</span>
+                </div>
+              </div>
+
+              <!-- Peak Hours Mini Chart -->
+              <div class="hour-chart-block reveal" style="--d:0.46s">
+                <div class="chart-header">
+                  <span>EN YOĞUN GİRİŞ SAATİN</span>
+                  <strong class="mono" id="campusPeak">08:00 – 09:00</strong>
+                </div>
+                <div class="hour-bars" id="campusHourBars"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SLIDE 2: LIBRARY ROAST (Forest Green Burst + Chartreuse — Reel Scene 4) -->
+          <section class="slide scene-library" data-slide="2" aria-label="Kütüphane Özeti">
+            <div class="burst-lines" aria-hidden="true"></div>
+            <div class="slide-inner library-layout">
+              <div class="lime-kicker reveal" style="--d:0.06s">MUSTAFA İNAN KÜTÜPHANESİ</div>
+
+              <div class="library-stat-badge reveal" style="--d:0.16s">
+                <div class="lib-stat-pair">
+                  <div>
+                    <span class="lib-big mono" id="libDays">100</span>
+                    <span class="lib-small">GÜN GİTTİN</span>
+                  </div>
+                  <div class="lib-divider" aria-hidden="true"></div>
+                  <div>
+                    <span class="lib-big mono" id="libSwipes">800</span>
+                    <span class="lib-small">KART BASTIN</span>
+                  </div>
+                </div>
+                <div class="lib-ratio-tag" id="libRatioTag">Günde ortalama 8 turnike</div>
+              </div>
+
+              <h2 class="roast-headline reveal" style="--d:0.32s" id="libRoastHeadline">
+                Çok mola veriyorsun, git düzgün çalış!
+              </h2>
+
+              <p class="roast-body reveal" style="--d:0.44s" id="libRoastSubtext">
+                100 gün Mustafa İnan Kütüphanesi'ne geldin ama tam 800 kez kart bastın.
+              </p>
+
+              <div class="lib-footer-stats reveal" style="--d:0.56s">
+                <div class="lib-mini-stat">
+                  <span class="lib-mini-label">EN UZUN OTURUM</span>
+                  <strong class="mono" id="libLongest">47 dk</strong>
+                </div>
+                <div class="lib-mini-stat">
+                  <span class="lib-mini-label">MOLA ORANI</span>
+                  <strong class="mono" id="libBreakRatio">%68</strong>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SLIDE 3: DINING HALL (Pure Black + Aurora Bands + Coral Top-5 — Reel Scene 3) -->
+          <section class="slide scene-dining" data-slide="3" aria-label="Yemekhane Özeti">
+            <div class="aurora-band aurora-top" aria-hidden="true"></div>
+            <div class="aurora-band aurora-bottom" aria-hidden="true"></div>
+
+            <div class="slide-inner dining-layout">
+              <div class="coral-header reveal" style="--d:0.06s">
+                <span class="coral-eyebrow">İTÜ YEMEKHANE RAPORU</span>
+                <div class="dining-hero-row">
+                  <span class="dining-count mono" id="diningTotal">164</span>
+                  <div class="dining-count-meta">
+                    <strong>ÖĞÜN YEDİN</strong>
+                    <span id="diningQueue">~27 saat sırada bekledin</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ranked-title reveal" style="--d:0.18s">Favori Yemekhane Anların</div>
+              <ol class="ranked-list" id="diningList"></ol>
+
+              <div class="dining-footnote reveal" style="--d:0.68s" id="diningShift">
+                Favori vardiya: Öğle Yemeği (12:15)
+              </div>
+            </div>
+          </section>
+
+          <!-- SLIDE 4: NINOVA HOMEWORK UPLOAD TIME (Dark Crimson/Amber — Reel Scene 6 vibe) -->
+          <section class="slide scene-ninova" data-slide="4" aria-label="Ninova Ödev Yükleme Saati">
+            <div class="amber-glow" aria-hidden="true"></div>
+            <div class="slide-inner ninova-layout">
+              <div class="ninova-eyebrow reveal" style="--d:0.06s">NİNOVA ÖDEV RADARI</div>
+              <div class="ninova-subtitle reveal" style="--d:0.14s" id="ninovaLabel">Son Dakika Adrenalini</div>
+
+              <div class="clock-showcase reveal" style="--d:0.22s">
+                <span class="clock-caption">ORTALAMA ÖDEV YÜKLEME SAATİN</span>
+                <div class="clock-digits mono" id="ninovaAvgTime">23:57</div>
+                <div class="deadline-track" aria-hidden="true">
+                  <div class="deadline-fill" id="ninovaFill"></div>
+                  <span class="deadline-marker">23:59</span>
+                </div>
+              </div>
+
+              <div class="ninova-panic-stat reveal" style="--d:0.38s">
+                <span class="panic-percent mono" id="ninovaPercent">%78</span>
+                <span class="panic-text">ödevini teslim süresinin <strong>son 5 dakikasında</strong> yükledin.</span>
+              </div>
+
+              <div class="closest-call-box reveal" style="--d:0.52s">
+                <div class="closest-top">
+                  <span>EN KRİTİK KURTARIŞ</span>
+                  <strong class="mono" id="ninovaClosest">23:58:42</strong>
+                </div>
+                <div class="closest-course" id="ninovaCourse">BLG 335E — Ödev 3</div>
+                <div class="closest-note" id="ninovaNote">Ninova çökmeden tam 78 saniye önce yüklendi.</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SLIDE 5: ACADEMICS (Courses + GPA — Teal/Mint Editorial) -->
+          <section class="slide scene-academics" data-slide="5" aria-label="Dersler ve Ortalama">
+            <div class="slide-inner academics-layout">
+              <div class="mint-eyebrow reveal" style="--d:0.06s">AKADEMİK TABLO • 2026</div>
+              <h2 class="acad-heading reveal" style="--d:0.14s">Dönemin Karnesi</h2>
+
+              <div class="gpa-ring-wrap reveal" style="--d:0.22s">
+                <svg class="gpa-ring-svg" viewBox="0 0 160 160" width="160" height="160">
+                  <circle class="gpa-ring-bg" cx="80" cy="80" r="66"></circle>
+                  <circle class="gpa-ring-fg" id="gpaRingFg" cx="80" cy="80" r="66"></circle>
+                </svg>
+                <div class="gpa-ring-center">
+                  <span class="gpa-number mono" id="acadGpa">2.84</span>
+                  <span class="gpa-label">ORTALAMA (GNO)</span>
+                </div>
+              </div>
+
+              <div class="acad-counts reveal" style="--d:0.34s">
+                <div class="acad-count-item">
+                  <strong class="mono" id="acadCourses">14</strong>
+                  <span>TOPLAM DERS</span>
+                </div>
+                <div class="acad-count-item">
+                  <strong class="mono" id="acadCredits">44</strong>
+                  <span>KREDİ</span>
+                </div>
+                <div class="acad-count-item">
+                  <strong class="mono" id="acadBell">6</strong>
+                  <span>ÇAN DUASI</span>
+                </div>
+              </div>
+
+              <div class="course-highlights reveal" style="--d:0.46s">
+                <div class="course-row course-best">
+                  <span class="course-tag">EN İYİ NOT</span>
+                  <span class="course-code" id="acadBestCourse">BLG 252E</span>
+                  <strong class="course-grade mono" id="acadBestGrade">AA</strong>
+                </div>
+                <div class="course-row course-tough">
+                  <span class="course-tag">EN ZORLAYAN</span>
+                  <span class="course-code" id="acadToughCourse">MAT 202</span>
+                  <strong class="course-grade mono" id="acadToughGrade">DD</strong>
+                </div>
+              </div>
+
+              <p class="acad-verdict reveal" style="--d:0.58s" id="acadVerdict">
+                Çan eğrisi bu yıl da yüzünü güldürdü.
+              </p>
+            </div>
+          </section>
+
+          <!-- SLIDE 6: COLLECTIBLE SUMMARY CARD (Tilted Card + Mint Vertical Spine — Reel Scene 5) -->
+          <section class="slide scene-summary" data-slide="6" aria-label="Paylaşılabilir Özet Kartı">
+            <div class="slide-inner summary-layout">
+              <div class="summary-kicker reveal" style="--d:0.06s">STORY'DE PAYLAŞILACAK KARTIN</div>
+
+              <div class="collectible-tilt-wrap reveal" style="--d:0.16s">
+              <div class="collectible-card" id="collectibleCard">
+                <div class="collectible-body">
+                  <div class="collectible-top-meta">
+                    <span class="collectible-eyebrow" id="sumEyebrow">2026 İTÜ KARAKTERİN</span>
+                    <span class="collectible-name" id="sumStudent">Emre K. • Bilgisayar Müh.</span>
+                  </div>
+
+                  <h2 class="collectible-headline" id="sumHeadline">Turnike Rekormeni</h2>
+
+                  <div class="collectible-grid">
+                    <div class="c-stat">
+                      <span class="c-stat-label">KAMPÜS</span>
+                      <strong class="mono" id="sumCampus">418 Kart</strong>
+                    </div>
+                    <div class="c-stat">
+                      <span class="c-stat-label">KÜTÜPHANE</span>
+                      <strong class="mono" id="sumLib">100G / 800K</strong>
+                    </div>
+                    <div class="c-stat">
+                      <span class="c-stat-label">YEMEKHANE</span>
+                      <strong class="mono" id="sumDining">164 Öğün</strong>
+                    </div>
+                    <div class="c-stat">
+                      <span class="c-stat-label">NİNOVA / GNO</span>
+                      <strong class="mono" id="sumNinovaGpa">23:57 • 2.84</strong>
+                    </div>
+                  </div>
+
+                  <div class="collectible-footer">
+                    <div class="c-foot-col">
+                      <span class="c-foot-label" id="sumLeftLabel">KÜTÜPHANE SKORU</span>
+                      <strong id="sumLeftVal">100 Gün / 800 Kart</strong>
+                    </div>
+                    <div class="c-foot-col">
+                      <span class="c-foot-label" id="sumRightLabel">NİNOVA REFLEKSİ</span>
+                      <strong id="sumRightVal">23:57 Ort.</strong>
+                    </div>
+                  </div>
+
+                  <div class="collectible-bottom-strip">
+                    <span class="collectible-pill" id="sumPill">Git Düzgün Çalış</span>
+                    <span class="collectible-handle">@ituwrapped</span>
+                  </div>
+                </div>
+
+                <!-- Mint/Teal Right Vertical Spine (Signature Reel Scene 5 detail) -->
+                <div class="collectible-spine" aria-hidden="true">
+                  <span class="spine-top">İTÜ '26</span>
+                  <span class="spine-mid">WRAPPED</span>
+                  <span class="spine-bot">1773</span>
+                </div>
+              </div>
+              </div>
+
+              <div class="share-actions reveal" style="--d:0.36s">
+                <button class="primary-action-btn" id="downloadPngBtn" type="button">
+                  Story Kartını İndir (PNG)
+                </button>
+                <button class="secondary-action-btn" id="copySummaryBtn" type="button">
+                  Özeti Kopyala
+                </button>
+              </div>
+              <div class="action-toast" id="actionToast" role="status" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <!-- SLIDE 7: OUTRO / PROMO CTA (Reprise Concentric Ripples — Reel Scene 7) -->
+          <section class="slide scene-outro" data-slide="7" aria-label="Kapanış">
+            <div class="ripple-arc ripple-top" aria-hidden="true"></div>
+            <div class="ripple-arc ripple-bottom" aria-hidden="true"></div>
+
+            <div class="slide-inner center-layout">
+              <div class="eyebrow-tag reveal" style="--d:0.06s">İTÜ WRAPPED 2026 • TANITIM</div>
+              <h2 class="outro-title reveal" style="--d:0.18s">
+                Kampüste, kütüphanede,<br />Ninova'da bir yıl daha.
+              </h2>
+              <p class="lead-copy reveal" style="--d:0.30s">
+                Çok yakında kendi gerçek verilerinle.<br />
+                Arkadaşlarına gönder, kim daha çok mola vermiş gör!
+              </p>
+
+              <div class="outro-buttons reveal" style="--d:0.44s">
+                <button class="primary-action-btn" id="nextProfileBtn" type="button">
+                  Başka Öğrenci Profili Dene
+                </button>
+                <button class="secondary-action-btn" id="replayBtn" type="button">
+                  Hikayeyi Baştan İzle
+                </button>
+              </div>
+
+              <div class="outro-footer reveal" style="--d:0.56s">
+                2027'de görüşürüz • #İTÜWrapped
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+      <!-- Desktop Slide Quick-Nav Dots -->
+      <nav class="desktop-nav" id="desktopNav" aria-label="Slayt Geçişi">
+        <button class="nav-arrow" id="prevSlideBtn" type="button" aria-label="Önceki slayt">←</button>
+        <span class="slide-counter mono" id="slideCounter">1 / 8</span>
+        <button class="nav-arrow" id="nextSlideBtn" type="button" aria-label="Sonraki slayt">→</button>
+      </nav>
+    </main>
+  </div>
+
+  <!-- Hidden high-res canvas for PNG Story Card export (1080x1920) -->
+  <canvas id="exportCanvas" width="1080" height="1920" hidden></canvas>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
